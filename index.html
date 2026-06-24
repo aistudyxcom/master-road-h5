@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>大师之路 — 模拟策略经营游戏</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #0a0e1a;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#gameCanvas {
+    display: block;
+    position: absolute;
+    top: 0; left: 0;
+    image-rendering: auto;
+}
+.loading {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #8a8f9e;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 18px;
+    text-align: center;
+}
+.loading .title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e0c068;
+    margin-bottom: 16px;
+}
+.loading .spinner {
+    display: inline-block;
+    width: 32px; height: 32px;
+    border: 3px solid #2a2e3a;
+    border-top-color: #e0c068;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="loading" id="loadingScreen">
+    <div class="title">大师之路</div>
+    <div class="spinner"></div>
+    <div>加载中...</div>
+</div>
+<canvas id="gameCanvas"></canvas>
+
+<script src="bundle.js"></script>
+<script>
+// 隐藏加载画面
+window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        var loader = document.getElementById('loadingScreen');
+        if (loader) {
+            loader.style.opacity = '0';
+            loader.style.transition = 'opacity 0.4s';
+            setTimeout(function() { loader.remove(); }, 500);
+        }
+    }, 800);
+});
+</script>
+</body>
+</html>
